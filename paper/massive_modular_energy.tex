@@ -86,8 +86,12 @@ with $mR\gg1$ no closed form of the modular Hamiltonian is known. The closed for
 way: Bostelmann, Cadamuro and Minz~\cite{BCM2023} computed the modular generator of a double cone numerically, in $1+1$
 and $3+1$ dimensions, and showed that it depends on the mass, while remaining close to a multiplication operator. In
 $1+1$ dimensions more is known. On the lattice, the kernel of the modular Hamiltonian of an interval approaches at large
-mass the piecewise linear ``double wedge'' form, which bounds it from above~\cite{BCM2023,MinzTonni2025}, and an exact
-construction for the interval at any mass has recently been given~\cite{AriasFondevila2026}. The bounds go back to
+mass the piecewise linear ``double wedge'' form, which bounds it from above~\cite{BCM2023,MinzTonni2025}. An exact
+construction for the interval at any mass has recently been given~\cite{AriasFondevila2026}; the entanglement
+Hamiltonian was argued to become local at large mass, with a triangular weight~\cite{Baranov2024}; and the strong
+convergence of the momentum part of the modular Hamiltonian of the interval to multiplication by the triangular weight
+$2\pi\min(x,1-x)$ is proved in a recent preprint~\cite{He2026}. In $1+1$ dimensions the saturation discussed below
+is therefore known. The bounds go back to
 Arias, Blanco, Casini and Huerta~\cite{Arias2017}, who defined local temperatures through the response of the modular
 Hamiltonian to localised unitary excitations, bounded them by those of larger and smaller regions using the
 monotonicity of relative entropy, and gave evidence that for excitations of high energy they are universal, independent
@@ -150,7 +154,9 @@ $r_0$ in the ball, with energy $E=\int\Delta\langle T_{00}\rangle$ and at rest (
 \noindent
 The ratio $\beta(r)=\Delta\langle K\rangle/E$ is a local inverse temperature in the sense of~\cite{Arias2017}, and
 \eqref{eq:bound} says $\beta(r)\le2\pi(R-r)$. The conformal weight $2\pi(R^2-r^2)/2R$ obeys the bound, as it must, and
-lies below it by the factor $(R+r)/2R$: one half at the centre, one at the edge. The condition of vanishing momentum
+lies below it by the factor $(R+r)/2R$: one half at the centre, one at the edge. The bound refines locally the
+model-independent bound $S\le2\pi RE$ on the relative entropy of a state localised in a region of width
+$2R$~\cite{Longo2024}. The condition of vanishing momentum
 matters: for a wedge the modular Hamiltonian evolves in time as a boost, and for a moving excitation the bound should be
 used on the slice where it is tightest. Matter at rest is the case in which $t=0$ is that slice.
 
@@ -265,7 +271,8 @@ $p_\perp\simeq\sqrt{l(l+1)}/r$. Where $p_\perp\gtrsim m$ the excitation is relat
 the conformal value; where $p_\perp\ll m$ it follows the bound. Matter at rest is the limit $p_\perp/m\to0$ at fixed $r$.
 This is consistent with the universality of local temperatures for excitations of high energy~\cite{Arias2017}.
 \end{itemize}
-The behaviour in $1+1$ dimensions is the same, in agreement with~\cite{BCM2023,MinzTonni2025,AriasFondevila2026}: for an
+The behaviour in $1+1$ dimensions is the same, in agreement
+with~\cite{BCM2023,MinzTonni2025,AriasFondevila2026,Baranov2024,He2026}: for an
 interval of $60$ sites and $mR=12$ we find $\beta/2\pi R$ within $1.5\%$ of $(R-|x|)/R$ for $|x|>R/4$, and $6\%$ below it at the centre, where the two end points compete (script
 \code{analyses/run\_lattice.py interval}).
 
@@ -478,7 +485,9 @@ the contribution of cold matter is multiplied by $5/4$, while that of radiation 
 for any quantum field theory and for excitations created by localised unitaries. The saturation is established for a
 free scalar field, on a lattice, for spherical shells of angular momentum $l\le6$ and for $mR\le36$; the cold-probe
 runs have $l=0$. We have not proved
-it. A proof for free fields might follow from the structure found in~\cite{BCM2023}, and the heuristic argument given
+it. In $1+1$ dimensions the corresponding statement has a recent proof~\cite{He2026}, obtained from the exact modes
+of~\cite{AriasFondevila2026}; a proof for the ball might follow the same route, mode by mode in angular momentum, or
+from the structure found in~\cite{BCM2023}. The heuristic argument given
 after Result~1 suggests that the statement should hold for any theory with a mass gap, with $1/m$ replaced by the
 correlation length.
 
@@ -524,11 +533,14 @@ This work received no funding. The author declares no conflict of interest.
 \bibitem{BCM2023} H. Bostelmann, D. Cadamuro and C. Minz, \emph{On the mass dependence of the modular operator for a double cone}, Ann. Henri Poincar\'e 24 (2023) 3031 [arXiv:2209.04681].
 \bibitem{MinzTonni2025} C. Minz and E. Tonni, \emph{Modular Hamiltonian of the massive scalar field on the half line: a numerical approach}, JHEP 08 (2026) 127 [arXiv:2512.04659].
 \bibitem{AriasFondevila2026} R.~E. Arias and D. Fondevila, \emph{Modular Hamiltonian and modular flow of a massive scalar in an interval}, arXiv:2611.21739.
+\bibitem{Baranov2024} M.~A. Baranov, \emph{Reduced density matrix and entanglement Hamiltonian for a free real scalar field on an interval}, arXiv:2412.13777.
+\bibitem{He2026} Z. He, \emph{Pure-momentum coherent excitations exceed the conformal entropy-to-energy bound}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24803629}{doi:10.5281/zenodo.24803629}.
 \bibitem{Arias2017} R.~E. Arias, D.~D. Blanco, H. Casini and M. Huerta, \emph{Local temperatures and local terms in modular Hamiltonians}, Phys. Rev. D 95 (2017) 065005 [arXiv:1611.08517].
 \bibitem{Froeb2023} M.~B. Fr\"ob, \emph{Modular Hamiltonian for de Sitter diamonds}, JHEP 12 (2023) 074 [arXiv:2308.14797].
 \bibitem{Casini2008} H. Casini, \emph{Relative entropy and the Bekenstein bound}, Class. Quant. Grav. 25 (2008) 205021 [arXiv:0804.2182].
 \bibitem{CasiniHuerta2022} H. Casini and M. Huerta, \emph{Lectures on entanglement in quantum field theory}, PoS TASI2021 (2023) 002 [arXiv:2201.13310].
 \bibitem{Longo2019} R. Longo, \emph{Entropy of coherent excitations}, Lett. Math. Phys. 109 (2019) 2587 [arXiv:1901.02366].
+\bibitem{Longo2024} R. Longo, \emph{A Bekenstein-type bound in QFT}, arXiv:2409.14408.
 \bibitem{Peschel2003} I. Peschel, \emph{Calculation of reduced density matrices from correlation functions}, J. Phys. A 36 (2003) L205 [cond-mat/0212631].
 \bibitem{CasiniHuerta2009} H. Casini and M. Huerta, \emph{Entanglement entropy in free quantum field theory}, J. Phys. A 42 (2009) 504007 [arXiv:0905.2562].
 \bibitem{GibbonsHawking1977} G.~W. Gibbons and S.~W. Hawking, \emph{Cosmological event horizons, thermodynamics, and particle creation}, Phys. Rev. D 15 (1977) 2738.
