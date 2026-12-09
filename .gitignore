@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+logs/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
