@@ -8,6 +8,8 @@ Codes for the paper by H. Hertault (2026). The results concern quantum field the
 
 📄 **Paper:** [`paper/massive_modular_energy.pdf`](paper/massive_modular_energy.pdf) (source [`paper/massive_modular_energy.tex`](paper/massive_modular_energy.tex))
 
+🔗 **Preprint:** [doi:10.5281/zenodo.25008808](https://doi.org/10.5281/zenodo.25008808)
+
 <p align="center">
   <img src="figures/fig1_beta.png" width="90%" alt="Local inverse temperature seen by cold matter in a ball">
   <br><em>Local inverse temperature β(r)/2πR seen by cold matter at rest in a ball of radius R (free scalar, 3+1 dimensions).
