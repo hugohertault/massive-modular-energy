@@ -27,3 +27,21 @@ def test_de_sitter_bound():
     R, r = 0.7, 0.2
     assert abs(weight_affine([r, 0, 0], [-(1 - R), 0, 0], [1 + R, 0, 0]) - (R - r)) < 1e-12
     assert abs(min_weight_embedding(r, R) - (R - r)) < 1e-6
+
+
+def test_affine_formula_matches_embedding():
+    """Boost charge of a static patch computed in the 5d embedding space, for random patches and points."""
+    L = 1.3
+    def emb(eta, x):
+        return np.concatenate([[(L*L - eta*eta + x@x)/(-2*eta)], -L*x/eta, [(L*L + eta*eta - x@x)/(-2*eta)]])
+    def dot(a, b): return -a[0]*b[0] + a[1:]@b[1:]
+    def normal(y):            # dot(n, X) is proportional to (x - y)^2 - eta^2
+        return np.concatenate([[-(1 + y@y/L**2)], -2*y/L, [-1 + y@y/L**2]])
+    rng = np.random.default_rng(3); h = 1e-6
+    for _ in range(200):
+        x1 = rng.normal(size=3)*0.3; x2 = x1 + rng.normal(size=3)*3
+        x = x1 + (x2 - x1)*rng.uniform(-0.3, 0.45) + rng.normal(size=3)*0.2
+        X = emb(-L, x); U = (emb(-L + h, x) - emb(-L - h, x))/(2*h)
+        p, q = -normal(x1), normal(x2)
+        Q = (dot(X, p)*dot(U, q) - dot(X, q)*dot(U, p))/dot(p, q)
+        assert abs(Q - weight_affine(x, x1, x2, L)) < 1e-6

@@ -2,7 +2,7 @@
 
 **The modular energy of massive fields in large diamonds, in flat and de Sitter space**
 
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-4%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-5%20passing-brightgreen)
 
 Codes for the paper by H. Hertault (2026). The results concern quantum field theory in a fixed background.
 
@@ -20,7 +20,7 @@ For a conformal field the modular Hamiltonian of a ball is 2π∫(R² − r²)/2
 larger than its Compton wavelength no closed form is known. For matter at rest, monotonicity of relative entropy and the
 Bisognano–Wichmann theorem give the bound Δ⟨K⟩ ≤ 2π∫(R − r) T₀₀, for any quantum field theory. A multiprecision lattice
 computation for a free scalar in 3+1 dimensions shows that the bound is saturated: the ratio β/2π(R − r) is constant
-across the ball to four digits and equals 1 − 0.06 (ma)², which extrapolates to 1.000 in the continuum. Cold matter is in
+across the ball to four digits and equals 1 − 0.06 (ma)², which extrapolates to 0.999 in the continuum. Cold matter is in
 equilibrium with the nearest piece of the horizon. For a uniform density the modular energy is (D+1)/D = 5/4 times the
 conformal value. In de Sitter space the Killing energy of comoving dust in any static patch is an affine function on a
 flat slice, its minimum over the patches containing a diamond is exactly m(R − r), and the lattice in the Bunch–Davies
@@ -64,7 +64,7 @@ the number of digits must grow with the size of the ball; the code stops if the 
 | quantity | value |
 |---|---|
 | β/2π(R − r), flat, cold probe, ma = 0.6 / 0.4 / 0.3 | 0.9785 / 0.9902 / 0.994, constant in r |
-| continuum extrapolation | 0.9996 |
+| continuum extrapolation (linear in (ma)²) | 0.9993 |
 | β/2π(R − r), de Sitter, R = L, mL = 24 and 36, cold probe | 0.980 to 0.993 |
 | min over static patches of the Killing energy of dust | m(R − r), all R < L |
 | coefficient of cold matter relative to the conformal weight | (D+1)/D = 5/4 |

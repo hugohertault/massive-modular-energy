@@ -1,5 +1,5 @@
 %% Cold matter sees the nearest horizon.
-\documentclass[a4paper,11pt]{article}
+\documentclass[a4paper,12pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
@@ -33,24 +33,23 @@
 {\let\thefootnote\relax\footnotetext{\scriptsize E-mail: hugohertault@yahoo.fr}}
 
 \noindent\textbf{Abstract.}
-The modular Hamiltonian of a ball is local for a conformal field in its vacuum, with the weight
-$2\pi(R^2-r^2)/2R$ on the energy density, and this weight is what enters the derivations of Einstein's equations from
-the entanglement of causal diamonds. For a massive field the modular Hamiltonian of a ball is not known in closed form.
-We study the case that matters for cosmology: matter at rest in a ball much larger than its Compton wavelength.
-(i)~Monotonicity of relative entropy and the Bisognano--Wichmann theorem give, for any quantum field theory and any
-excitation created by a unitary localised in the ball, $\Delta\langle K\rangle\le2\pi\int(R-r)\,T_{00}$ for matter at
-rest. (ii)~For a free massive scalar on a radial lattice in $3+1$ dimensions we compute the modular Hamiltonian in
-multiprecision arithmetic and find that the bound is saturated: the local inverse temperature seen by a cold lump at
-rest is $2\pi(R-r)$ times a constant that differs from one by a lattice artefact, $1-0.06\,(ma)^2$ with $a$ the lattice
-spacing, and that extrapolates to $1.000$ in the continuum. The conformal weight is lower by up to a factor of two. Cold matter is in equilibrium with
-the nearest piece of the horizon and not with the conformal Killing flow of the diamond. For a uniform density the
-modular energy exceeds the conformal value by the factor $(D+1)/D$, that is $5/4$ in four dimensions. (iii)~In de Sitter
-space of radius $L$ we show that the Killing energy of comoving dust, for every static patch, is an affine function on a
-slice of the flat slicing, and that its minimum over the patches containing a diamond of radius $R<L$ is exactly
-$m(R-r)$: the flat bound holds with no correction in $R/L$, up to the Hubble radius. The lattice computation in the
-Bunch--Davies state shows the same saturation, within two per cent, for a diamond of Hubble size. (iv)~In the first law of entanglement
-used by entanglement-equilibrium arguments, cold matter therefore weighs $5/4$ times its conformal value in large diamonds.
-The saturation is a numerical result for a free field; the bounds are rigorous. All codes are public.
+For a conformal field in its vacuum the modular Hamiltonian of a ball is local, with the weight $2\pi(R^2-r^2)/2R$ on
+the energy density; this weight enters the derivations of Einstein's equations from the entanglement of causal
+diamonds. For a massive field no closed form is known. We study the case relevant to cosmology: matter at rest in a ball
+much larger than its Compton wavelength. (i)~Monotonicity of relative entropy and the Bisognano--Wichmann theorem give,
+for any quantum field theory and any excitation at rest created by a unitary localised in the ball,
+$\Delta\langle K\rangle\le2\pi\int(R-r)\,T_{00}$. (ii)~For a free massive scalar on a radial lattice in $3+1$
+dimensions the bound is saturated: the local inverse temperature seen by a cold
+lump at rest is $2\pi(R-r)$ times a constant that differs from one by a lattice artefact, $1-0.06\,(ma)^2$ with $a$ the
+lattice spacing, and that extrapolates to $0.999$ in the continuum. Cold matter is in equilibrium with the nearest piece
+of the horizon and not with the conformal Killing flow of the diamond. For a uniform density the modular energy exceeds
+the conformal value by the factor $(D+1)/D$, that is $5/4$ in four dimensions. (iii)~In de Sitter space of radius $L$
+the Killing energy of comoving dust, for every static patch, is an affine function on a slice of the flat slicing, and
+its minimum over the patches containing a diamond of radius $R<L$ is exactly $m(R-r)$: the flat bound holds with no
+correction in $R/L$, up to the Hubble radius. The lattice computation in the Bunch--Davies state shows the same
+saturation, within two per cent, for a diamond of Hubble size. (iv)~In the first law of entanglement of large diamonds,
+cold matter therefore weighs $5/4$ times its conformal value. The bounds are rigorous; the saturation is a numerical
+result for a free field.
 
 \vspace{0.6em}
 \noindent\textbf{Keywords:} modular Hamiltonian, entanglement entropy, relative entropy, massive fields, de Sitter space,
@@ -83,22 +82,25 @@ length. In Jacobson's argument this term is absorbed in a local cosmological con
 
 The opposite regime has received less attention, and it is the regime of cosmology. The matter of the universe is cold:
 its Compton wavelength is smaller than any cosmological diamond by many orders of magnitude. For a massive field in a ball
-with $mR\gg1$ no closed form of the modular Hamiltonian is known. A formula proposed for the free massive scalar was
-withdrawn~\cite{LongoMorsella2023}; Bostelmann, Cadamuro and Minz~\cite{BCM2023} computed the modular generator of a double
-cone numerically, in $1+1$ and $3+1$ dimensions, and showed that it depends on the mass, while remaining close to a
-multiplication operator. In $1+1$ dimensions the large-mass regime has been explored on the lattice: the kernel of the
-modular Hamiltonian of an interval approaches the piecewise linear ``double wedge'' form, which bounds it from
-above~\cite{BCM2023,MinzTonni2025,AriasFondevila2026}. The bound itself goes back to Arias, Blanco, Casini and
-Huerta~\cite{Arias2017}, who derived inequalities on local temperatures from the monotonicity of relative entropy.
+with $mR\gg1$ no closed form of the modular Hamiltonian is known. The closed form known for the massless field~\cite{LongoMorsella2023} does not extend to the massive one in any simple
+way: Bostelmann, Cadamuro and Minz~\cite{BCM2023} computed the modular generator of a double cone numerically, in $1+1$
+and $3+1$ dimensions, and showed that it depends on the mass, while remaining close to a multiplication operator. In
+$1+1$ dimensions more is known. On the lattice, the kernel of the modular Hamiltonian of an interval approaches at large
+mass the piecewise linear ``double wedge'' form, which bounds it from above~\cite{BCM2023,MinzTonni2025}, and an exact
+construction for the interval at any mass has recently been given~\cite{AriasFondevila2026}. The bounds go back to
+Arias, Blanco, Casini and Huerta~\cite{Arias2017}, who defined local temperatures through the response of the modular
+Hamiltonian to localised unitary excitations, bounded them by those of larger and smaller regions using the
+monotonicity of relative entropy, and gave evidence that for excitations of high energy they are universal, independent
+of the mass. The present paper concerns the opposite kind of excitation: one whose energy is its mass.
 
 This paper asks a specific physical question: \emph{what is the modular energy of cold matter at rest in a large ball?}
 We give four results.
 \begin{enumerate}
 \item A bound (Section~\ref{sec:bound}): $\Delta\langle K\rangle\le2\pi\int(R-r)T_{00}$ for matter at rest, for any quantum
-field theory. This is the bound of~\cite{Arias2017} specialised to the ball and to cold matter; we state it in the form
-needed below.
+field theory. This is the upper bound of~\cite{Arias2017} with the tangent Rindler wedge as the larger region,
+specialised to matter at rest; we state it in the form needed below.
 \item Its saturation (Section~\ref{sec:lattice}): for a free massive scalar in $3+1$ dimensions the local inverse
-temperature seen by a cold lump at rest is $2\pi(R-r)$ at large $mR$, to a few parts in $10^4$ after extrapolation to
+temperature seen by a cold lump at rest is $2\pi(R-r)$ at large $mR$, to one part in $10^3$ after extrapolation to
 the continuum. To our knowledge the large-mass limit of the ball
 in $3+1$ dimensions has not been computed before; the computations of~\cite{BCM2023} in $3+1$ dimensions were at moderate
 mass, where the departure from the conformal form is small.
@@ -131,7 +133,7 @@ S_B=0$, and monotonicity reads
 0\le\Delta\langle K_A\rangle\le\Delta\langle K_B\rangle\qquad(A\subset B,\ U\in\mathcal{A}(A)).
 \label{eq:mono}
 \end{equation}
-Coherent states of a free field are of this kind. Now let $A$ be the ball $r<R$ on the slice $t=0$, with its causal
+Coherent states of a free field are of this kind~\cite{Longo2019}. Now let $A$ be the ball $r<R$ on the slice $t=0$, with its causal
 diamond, and let $B$ be the Rindler wedge bounded by the null planes tangent to the diamond along the direction
 $\mathbf{n}$: on $t=0$ it is the half-space $\mathbf{n}\!\cdot\!\bx<R$. By~\eqref{eq:BW},
 $\Delta\langle K_B\rangle=2\pi\int(R-\mathbf{n}\!\cdot\!\bx)\,\Delta\langle T_{00}\rangle$, for any quantum field theory.
@@ -188,7 +190,7 @@ H_l=\frac12\sum_{j=1}^{N}\Bigl[\pi_j^2+\bigl(j+\tfrac12\bigr)^2\Bigl(\frac{\phi_
 +\Bigl(\frac{l(l+1)}{j^2}+m^2\Bigr)\phi_j^2\Bigr],
 \end{equation}
 the ball being the sites $j\le n$, of radius $R=n+\tfrac12$. The symplectic eigenvalues of $\sigma$ approach $\tfrac12$
-exponentially fast (down to $10^{-130}$ above $\tfrac12$ for $n=40$), so the computation is done in multiprecision
+exponentially fast (down to $10^{-150}$ above $\tfrac12$ for $n=40$ and $10^{-227}$ for $n=60$), so the computation is done in multiprecision
 arithmetic, with $260$ digits for $n=40$ and $440$ digits for $n=60$; the need for several hundred digits was already
 noted in~\cite{BCM2023}.
 
@@ -204,7 +206,8 @@ and dividing by the energy,
 with $W$ the matrix of squared frequencies of the lattice. The lump is cold only if its momentum spread $1/s$ is small
 compared with $m$. We use $s=3$ for a first survey (Tables~\ref{tab:flat} and~\ref{tab:dS}), where $ms$ is between $0.5$
 and $1.8$, and colder probes, $s=5$ and $8$ with $ms$ up to $4.8$, for the quantitative statements
-(Table~\ref{tab:cold}). The two terms of~\eqref{eq:beta} agree to better than $0.6\%$ whenever $ms\ge1.8$, which is the
+(Table~\ref{tab:cold}). The two terms of~\eqref{eq:beta} agree to better than $1\%$ whenever $ms\ge1.5$ and to
+better than $0.03\%$ whenever $ms\ge3$, which is the
 statement that the modular Hamiltonian acts on the lump as a local temperature times its energy.
 
 \subsection{Results in flat spacetime}
@@ -228,13 +231,13 @@ Table~\ref{tab:flat} and Figure~\ref{fig:beta} (left) give $\beta(r)/2\pi R$.
 \toprule
 $r/R$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
 \midrule
-conformal weight, $(R^2-r^2)/2R^2$ & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
-bound, $(R-r)/R$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+conformal weight, $(R^2-r^2)/2R^2$ & $0.455$ & $0.403$ & $0.326$ & $0.226$ \\
+bound, $(R-r)/R$ & $0.700$ & $0.560$ & $0.410$ & $0.260$ \\
 \midrule
 lattice $n=40$, $mR\simeq0$ & $0.475$ & $0.418$ & $0.335$ & $0.229$ \\
 lattice $n=40$, $mR=6$ & $0.635$ & $0.534$ & $0.404$ & $0.259$ \\
-lattice $n=40$, $mR=12$ & $0.683$ & $0.554$ & $0.408$ & $0.259$ \\
-lattice $n=40$, $mR=24$ & $0.684$ & $0.547$ & $0.402$ & $0.255$ \\
+lattice $n=40$, $mR=12$ & $0.683$ & $0.554$ & $0.407$ & $0.259$ \\
+lattice $n=40$, $mR=24$ & $0.684$ & $0.548$ & $0.401$ & $0.254$ \\
 \midrule
 $n=40$, $mR=24$, $l=2$ & $0.665$ & $0.542$ & $0.399$ & $0.254$ \\
 $n=40$, $mR=24$, $l=6$ & $0.604$ & $0.515$ & $0.389$ & $0.251$ \\
@@ -248,17 +251,19 @@ unless stated; values interpolated between the positions of the probe (Gaussian 
 \noindent
 Three features are robust.
 \begin{itemize}
-\item \emph{The massless field follows the conformal weight}, within the discretisation error. This checks the method
+\item \emph{The massless field follows the conformal weight}, within $5\%$ on this lattice. This checks the method
 against~\eqref{eq:CHM}.
 \item \emph{The massive field follows the bound.} At $mR=6$ the weight is already much closer to $(R-r)$ than to the
 conformal form, and at $mR\ge12$ it is within $3\%$ of the bound for $r/R\ge0.3$. With a cold probe
 (Table~\ref{tab:cold}) the ratio $\beta/2\pi(R-r)$ is a constant, independent of $r$ to four digits: $0.9785$ for
-$ma=0.6$, $0.9902$ for $ma=0.4$ and $0.994$ for $ma=0.3$, where $a$ is the lattice spacing. These values are fitted by
-$1-0.060\,(ma)^2$ and extrapolate to $0.9996$ at $ma\to0$. The deficit is a discretisation effect, and in the continuum
-limit the bound is saturated to the accuracy of the extrapolation, a few parts in $10^4$.
+$ma=0.6$, $0.9902$ for $ma=0.4$ and $0.994$ for $ma=0.3$, where $a$ is the lattice spacing (the last value from the
+lattice with $n=40$, where the plateau is reached to $10^{-3}$ only). A linear fit in $(ma)^2$ gives
+$0.9993-0.058\,(ma)^2$. The deficit is a discretisation effect, and in the continuum limit the bound is saturated to
+the accuracy of the extrapolation, about one part in $10^3$.
 \item \emph{Transverse momentum restores the conformal weight.} At angular momentum $l$ the lump has transverse momentum
 $p_\perp\simeq\sqrt{l(l+1)}/r$. Where $p_\perp\gtrsim m$ the excitation is relativistic and $\beta$ falls back towards
 the conformal value; where $p_\perp\ll m$ it follows the bound. Matter at rest is the limit $p_\perp/m\to0$ at fixed $r$.
+This is consistent with the universality of local temperatures for excitations of high energy~\cite{Arias2017}.
 \end{itemize}
 The behaviour in $1+1$ dimensions is the same, in agreement with~\cite{BCM2023,MinzTonni2025,AriasFondevila2026}: for an
 interval of $60$ sites and $mR=12$ we find $\beta/2\pi R$ within $1.5\%$ of $(R-|x|)/R$ for $|x|>R/4$, and $6\%$ below it at the centre, where the two end points compete (script
@@ -321,9 +326,9 @@ towards $\bx_1$ and expands from $\bx_2$. The general Killing vector is
 +\mathbf{c}\!\cdot\!\nabla+\text{rotations},
 \end{equation}
 and for matter at rest, with unit velocity $u=(|\eta|/L)\,\partial_\eta$, only its $\eta$ component contributes:
-$-u\!\cdot\!\xi=-(L/|\eta|)\,\eta\,(\lambda+2\,\mathbf{b}\!\cdot\!\bx)$. Requiring that the boundary vector field
+$-u\!\cdot\!\xi=(L/|\eta|)\,\eta\,(\lambda+2\,\mathbf{b}\!\cdot\!\bx)$, which is $-L(\lambda+2\,\mathbf{b}\!\cdot\!\bx)$ on the slice $\eta=-L$. Requiring that the boundary vector field
 $\mathbf{c}+\lambda\bx+2(\mathbf{b}\!\cdot\!\bx)\bx-\bx^2\mathbf{b}$ vanishes at $\bx_1$ and $\bx_2$ with unit rate of
-contraction at $\bx_1$ fixes $\mathbf{b}=\bd/2|\bd|^2$ in coordinates centred on the midpoint.
+contraction at $\bx_1$ fixes $\lambda=0$ and $\mathbf{b}=\bd/2|\bd|^2$ in coordinates centred on the midpoint $\bx_m$. We have checked the result against the boost charge computed directly in the embedding space, for random patches (test suite of the repository).
 
 \begin{proposition}[affine weight]\label{prop:affine}
 For a particle of mass $m$ at rest at $\bx$ on the slice $\eta=-L$, the boost charge of the static patch
@@ -401,8 +406,8 @@ give the survey with $s=3$, and Table~\ref{tab:cold} the cold probes.
 \toprule
 $r/R$ & $0.30$ & $0.44$ & $0.59$ & $0.74$ \\
 \midrule
-conformal weight & $0.456$ & $0.401$ & $0.324$ & $0.226$ \\
-bound, $(R-r)/R$ & $0.704$ & $0.556$ & $0.407$ & $0.259$ \\
+conformal weight & $0.455$ & $0.403$ & $0.326$ & $0.226$ \\
+bound, $(R-r)/R$ & $0.700$ & $0.560$ & $0.410$ & $0.260$ \\
 \midrule
 $R=L/2$, $mR=12$ & $0.675$ & $0.552$ & $0.408$ & $0.259$ \\
 $R=L/2$, $mR=24$ & $0.684$ & $0.548$ & $0.402$ & $0.255$ \\
@@ -424,7 +429,7 @@ de Sitter space, Bunch--Davies state. $R=L$ is the diamond of Hubble size, for w
 \begin{tcolorbox}[title=Result 2]
 In de Sitter space the bound $\beta(r)\le2\pi(R-r)$ holds exactly for comoving matter, for every $R<L$ and any quantum
 field theory. For a free scalar with $mL\ge24$ and a cold probe, the weight of a ball of Hubble radius is between $0.980$
-and $0.993$ times the bound on the lattice, within $0.7\%$ of the flat value at the same lattice spacing. The bound
+and $0.993$ times the bound on the lattice, within $0.8\%$ of the flat value at the same lattice spacing. The bound
 is saturated up to the Hubble radius to the accuracy of the computation, about two per cent.
 \end{tcolorbox}
 
@@ -500,8 +505,12 @@ no correction, in de Sitter space up to the Hubble radius. For a free massive sc
 is in equilibrium with the nearest horizon. In the first law of entanglement of large diamonds it weighs $(D+1)/D$ times
 its conformal value.
 
-\paragraph{Code availability} The lattice code, the de Sitter bound, the results, the figure and the tests are available
-at \repo~\cite{repo}.
+\section*{Data availability statement}
+All data that support the findings of this study are openly available: the lattice code, the check of the de Sitter
+bound, the numerical results, the figure and the tests are at \repo~\cite{repo}.
+
+\section*{Acknowledgments}
+This work received no funding. The author declares no conflict of interest.
 
 \begin{thebibliography}{99}
 \bibitem{BW1975} J.~J. Bisognano and E.~H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J. Math. Phys. 16 (1975) 985; \emph{On the duality condition for quantum fields}, J. Math. Phys. 17 (1976) 303.
@@ -511,14 +520,15 @@ at \repo~\cite{repo}.
 \bibitem{Jacobson2016} T. Jacobson, \emph{Entanglement equilibrium and the Einstein equation}, Phys. Rev. Lett. 116 (2016) 201101 [arXiv:1505.04753].
 \bibitem{CGM2016} H. Casini, D.~A. Galante and R.~C. Myers, \emph{Comments on Jacobson's ``Entanglement equilibrium and the Einstein equation''}, JHEP 03 (2016) 194 [arXiv:1601.00528].
 \bibitem{Speranza2016} A.~J. Speranza, \emph{Entanglement entropy of excited states in conformal perturbation theory and the Einstein equation}, JHEP 04 (2016) 105 [arXiv:1602.01380].
-\bibitem{LongoMorsella2023} R. Longo and G. Morsella, \emph{The massless modular Hamiltonian}, Commun. Math. Phys. 400 (2023) 1181 [arXiv:2012.00565]; the first versions of the preprint, \emph{The massive modular Hamiltonian}, contained a formula for the massive field.
+\bibitem{LongoMorsella2023} R. Longo and G. Morsella, \emph{The massless modular Hamiltonian}, Commun. Math. Phys. 400 (2023) 1181 [arXiv:2012.00565].
 \bibitem{BCM2023} H. Bostelmann, D. Cadamuro and C. Minz, \emph{On the mass dependence of the modular operator for a double cone}, Ann. Henri Poincar\'e 24 (2023) 3031 [arXiv:2209.04681].
-\bibitem{MinzTonni2025} C. Minz and E. Tonni, \emph{Modular Hamiltonian for the massive scalar field on the half line: a numerical approach} (2025) [arXiv:2512.04659].
-\bibitem{AriasFondevila2026} R.~E. Arias and D. Fondevila, \emph{Modular Hamiltonian and modular flow of a massive scalar in an interval} (2026) [arXiv:2611.21739].
+\bibitem{MinzTonni2025} C. Minz and E. Tonni, \emph{Modular Hamiltonian of the massive scalar field on the half line: a numerical approach}, JHEP 08 (2026) 127 [arXiv:2512.04659].
+\bibitem{AriasFondevila2026} R.~E. Arias and D. Fondevila, \emph{Modular Hamiltonian and modular flow of a massive scalar in an interval}, arXiv:2611.21739.
 \bibitem{Arias2017} R.~E. Arias, D.~D. Blanco, H. Casini and M. Huerta, \emph{Local temperatures and local terms in modular Hamiltonians}, Phys. Rev. D 95 (2017) 065005 [arXiv:1611.08517].
 \bibitem{Froeb2023} M.~B. Fr\"ob, \emph{Modular Hamiltonian for de Sitter diamonds}, JHEP 12 (2023) 074 [arXiv:2308.14797].
 \bibitem{Casini2008} H. Casini, \emph{Relative entropy and the Bekenstein bound}, Class. Quant. Grav. 25 (2008) 205021 [arXiv:0804.2182].
 \bibitem{CasiniHuerta2022} H. Casini and M. Huerta, \emph{Lectures on entanglement in quantum field theory}, PoS TASI2021 (2023) 002 [arXiv:2201.13310].
+\bibitem{Longo2019} R. Longo, \emph{Entropy of coherent excitations}, Lett. Math. Phys. 109 (2019) 2587 [arXiv:1901.02366].
 \bibitem{Peschel2003} I. Peschel, \emph{Calculation of reduced density matrices from correlation functions}, J. Phys. A 36 (2003) L205 [cond-mat/0212631].
 \bibitem{CasiniHuerta2009} H. Casini and M. Huerta, \emph{Entanglement entropy in free quantum field theory}, J. Phys. A 42 (2009) 504007 [arXiv:0905.2562].
 \bibitem{GibbonsHawking1977} G.~W. Gibbons and S.~W. Hawking, \emph{Cosmological event horizons, thermodynamics, and particle creation}, Phys. Rev. D 15 (1977) 2738.
