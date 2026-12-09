@@ -4,10 +4,7 @@
 
 ![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-4%20passing-brightgreen)
 
-Codes for the paper by H. Hertault (2026). Related to
-[The conformal mode as the trace sector](https://doi.org/10.5281/zenodo.24891030) ([code](https://github.com/hugohertault/conformal-trace-equilibrium)) and
-[Closing the dark clock](https://doi.org/10.5281/zenodo.24894299) ([code](https://github.com/hugohertault/dark-clock-closure)),
-but independent of them: the results concern quantum field theory in a fixed background.
+Codes for the paper by H. Hertault (2026). The results concern quantum field theory in a fixed background.
 
 📄 **Paper:** [`paper/massive_modular_energy.pdf`](paper/massive_modular_energy.pdf) (source [`paper/massive_modular_energy.tex`](paper/massive_modular_energy.tex))
 
