@@ -79,3 +79,7 @@ mR ≤ 36. There is no proof, and no computation in a universe that contains the
 ## License
 
 MIT.
+
+## Acknowledgements
+
+The codes and derivations of this repository were developed with the assistance of Claude (Anthropic). The author is responsible for the content.
