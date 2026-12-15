@@ -24,7 +24,13 @@ Probe
   A lump of cold matter at rest, of profile b (Gaussian of width s sites), oscillating at its own frequency.
   Averaged over the phase, Delta K / E = beta = [b k_pp b / b.b + b k_ff b / b.W.b] / 2, with W the matrix of
   squared frequencies. beta(r) is the local inverse temperature seen by cold matter at r.
-  The lump is cold only if its momentum spread 1/s is small compared with m: use m s >= 3."""
+  The lump is cold only if its momentum spread 1/s is small compared with m: use m s >= 3.
+
+Stored kernels
+  compute_kernel() returns the three blocks of k in double precision, with the restricted matrix W of squared
+  frequencies. All the responses of modular/response.py (phase-resolved probes, uniform profile) are quadratic
+  forms of these blocks and are evaluated in double precision afterwards."""
+import numpy as np
 from mpmath import mp, mpf, mpc, matrix, sqrt, pi, log, eigsy, exp, hankel1, re, im, conj
 
 
@@ -140,3 +146,77 @@ def _probe(k, Km, n, first, m, R, s, geometry, step):
         out['beta_pi'].append(float(kpp/bb/(2*pi*R))); out['beta_phi'].append(float(kff/bWb/(2*pi*R)))
         out['conformal'].append(float((R*R - a*a)/(2*R*R))); out['bound'].append(float((R - a)/R))
     return out
+
+
+# ---- kernels stored in double precision ---------------------------------------------------------------------
+def modular_kernel_flat(X, P):
+    """Blocks k_phiphi and k_pipi when C = 0 (state invariant under time reversal). Uses n x n matrices only:
+    X^{1/2} P X^{1/2} = V c^2 V^T,  k_pipi = X^{1/2} V [ln((c+1/2)/(c-1/2))/c] V^T X^{1/2},
+    k_phiphi = X^{-1/2} V [c ln((c+1/2)/(c-1/2))] V^T X^{-1/2}. Same result as modular_kernel(X, P, 0)."""
+    ex, Ox = eigsy(X)
+    xh = Ox*_diag([sqrt(e) for e in ex])*Ox.T
+    xhi = Ox*_diag([1/sqrt(e) for e in ex])*Ox.T
+    B = xh*P*xh; B = (B + B.T)/2
+    eb, V = eigsy(B)
+    if min(eb) <= mpf(1)/4:
+        raise ArithmeticError('precision too low: raise dps')
+    cs = [sqrt(e) for e in eb]
+    lg = [log((c + mpf(1)/2)/(c - mpf(1)/2)) for c in cs]
+    kpp = xh*V*_diag([l/c for l, c in zip(lg, cs)])*V.T*xh
+    kff = xhi*V*_diag([l*c for l, c in zip(lg, cs)])*V.T*xhi
+    return kff, kpp, min(cs) - mpf(1)/2
+
+
+def restricted_correlators(n, m, NT, geometry='ball', ell=0, RoverL=0, layout='centre'):
+    """X, P, C restricted to the region, the matrix of the full lattice, the first site of the region and R.
+
+    layout (interval only): 'centre' puts the n sites in the middle of the chain, 'end' at its Dirichlet end
+    (half-chain when NT = 2n and m NT >> 1)."""
+    m = mpf(m); x = mpf(RoverL)
+    if geometry == 'ball':
+        Km = _ball_matrix(NT, ell); first = 0; R = mpf(n) + mpf(1)/2
+    else:
+        Km = _chain_matrix(NT); first = (NT - n)//2 if layout == 'centre' else 0
+        R = mpf(n)/2 if layout == 'centre' else mpf(n) + mpf(1)/2
+    ek, Ok = eigsy(Km)
+    if x == 0:
+        xs = [1/(2*sqrt(e + m*m)) for e in ek]; ps = [sqrt(e + m*m)/2 for e in ek]; cs = None
+    else:
+        if geometry != 'ball':
+            raise ValueError('de Sitter: ball only')
+        L = R/x; nu = sqrt(mpc(mpf(9)/4 - m*m*L*L))
+        xs, ps, cs = [], [], []
+        for e in ek:
+            z = sqrt(e)*L
+            H = hankel1(nu, z); dH = hankel1(nu - 1, z) - nu/z*H
+            f = L**1.5*H; df = -mpf(3)/2*sqrt(L)*H - sqrt(e)*L**1.5*dH
+            w = abs(2*im(f*conj(df)))
+            xs.append(abs(f)**2/w); ps.append(abs(df)**2/w); cs.append(re(conj(f)*df)/w)
+    def restrict(v):
+        return (Ok*_diag(v)*Ok.T)[first:first+n, first:first+n]
+    return restrict(xs), restrict(ps), (restrict(cs) if cs is not None else None), Km, first, R
+
+
+def _to_numpy(M):
+    return np.array([[float(M[i, j]) for j in range(M.cols)] for i in range(M.rows)])
+
+
+def compute_kernel(n, m, dps, NT, geometry='ball', ell=0, RoverL=0, layout='centre'):
+    """Modular kernel of the region in double precision.
+
+    Returns a dict of numpy arrays kff, kpp, kfp (blocks of k for xi = (phi, pi)), W (restriction to the region
+    of the matrix of squared frequencies, mass term included) and the parameters. m and RoverL may be strings or
+    mpmath numbers (use strings for values that are not exact in binary)."""
+    mp.dps = dps
+    m = mpf(m); x = mpf(RoverL)
+    X, P, C, Km, first, R = restricted_correlators(n, m, NT, geometry, ell, x, layout)
+    if C is None:
+        kff, kpp, gap = modular_kernel_flat(X, P)
+        kfp = np.zeros((n, n)); kff = _to_numpy(kff); kpp = _to_numpy(kpp)
+    else:
+        k, gap = modular_kernel(X, P, C)
+        kff = _to_numpy(k[0:n, 0:n]); kpp = _to_numpy(k[n:2*n, n:2*n]); kfp = _to_numpy(k[0:n, n:2*n])
+    W = _to_numpy(Km[first:first+n, first:first+n]) + float(m*m)*np.eye(n)
+    return {'kff': kff, 'kpp': kpp, 'kfp': kfp, 'W': W, 'n': n, 'm': float(m), 'R': float(R), 'mR': float(m*R),
+            'RoverL': float(x), 'ell': ell, 'geometry': geometry, 'layout': layout, 'dps': dps, 'NT': NT,
+            'log10_min_gap': float(log(gap, 10))}

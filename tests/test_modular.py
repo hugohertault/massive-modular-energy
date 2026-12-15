@@ -45,3 +45,94 @@ def test_affine_formula_matches_embedding():
         p, q = -normal(x1), normal(x2)
         Q = (dot(X, p)*dot(U, q) - dot(X, q)*dot(U, p))/dot(p, q)
         assert abs(Q - weight_affine(x, x1, x2, L)) < 1e-6
+
+
+def test_witness_wedge_symbolic():
+    """The wedge a = (-R, -1, R), b = (1 + R^2/2, R, -R^2/2) (units L = 1) realises the minimum R - r."""
+    import sympy as sp
+    R, r = sp.symbols('R r', positive=True)
+    dot = lambda x, y: -x[0]*y[0] + x[1]*y[1] + x[2]*y[2]
+    a = (-R, -1, R); b = (1 + R**2/2, R, -R**2/2)
+    assert sp.simplify(dot(a, a) - 1) == 0 and sp.simplify(dot(b, b) + 1) == 0 and sp.simplify(dot(a, b)) == 0
+    X = (r**2/2, r, 1 - r**2/2); U = (1 + r**2/2, r, -r**2/2)
+    assert sp.simplify(dot(X, a)*(-dot(U, b)) + dot(U, a)*dot(X, b) - (R - r)) == 0
+    # the two null normals admit the diamond: zero margin on one of them at the edge point on the axis and at
+    # the tips, non-negative elsewhere
+    for sign in (1, -1):
+        edge = (R**2/2, sign*R, 1 - R**2/2)
+        e = 1/(1 + sign*R); tip = ((e - 1/e)/2, 0, (e + 1/e)/2)
+        for Y in (edge, tip):
+            for s2 in (1, -1):
+                n = tuple(ai + s2*bi for ai, bi in zip(a, b))
+                val = sp.simplify(dot(Y, n))
+                assert val == 0 or all(val.subs(R, v) > 0 for v in (sp.Rational(1, 10), sp.Rational(1, 2), sp.Rational(9, 10)))
+
+
+def test_minimum_both_central_positions():
+    from modular.desitter import witness, weight_of_frame
+    for R in (0.2, 0.6, 0.9, 0.99):
+        a, b = witness(R)
+        for fr in (0.0, 0.1):
+            assert abs(weight_of_frame(a, b, fr*R)/(R - fr*R) - 1) < 1e-12
+
+
+def test_flat_fast_path_and_phase_average():
+    """Stored kernel (n x n path for C = 0) reproduces the multiprecision probe of beta_profile."""
+    from modular.lattice import compute_kernel
+    from modular.response import gaussian, phase_resolved
+    ker = compute_kernel(20, '0.6', 100, 80)
+    o = beta_profile(20, '0.6', 100, 80, 2)
+    p = phase_resolved(ker, gaussian(ker, 7, 2.0), r=7.0)
+    assert abs(p['mean']*(20.5 - 7)/20.5 - o['beta'][0]) < 1e-10
+    assert p['C'] == 0
+
+
+def test_de_sitter_mixed_block():
+    """General path: phase average equals beta_profile, and the mixed block is not zero in de Sitter space."""
+    from modular.lattice import compute_kernel
+    from modular.response import gaussian, phase_resolved
+    ker = compute_kernel(20, '0.6', 100, 80, RoverL='0.5')
+    o = beta_profile(20, '0.6', 100, 80, 2, RoverL='0.5')
+    p = phase_resolved(ker, gaussian(ker, 7, 2.0), r=7.0)
+    assert abs(p['mean']*(20.5 - 7)/20.5 - o['beta'][0]) < 1e-10
+    assert abs(p['C']) > 1e-3
+    assert p['min'] < p['mean'] < p['max']
+
+
+def test_half_chain_coefficient():
+    """Momentum weights of a massive harmonic half-chain next to the cut: 2 pi (distance) (2/pi) K(-mu^2/4)."""
+    from modular.lattice import compute_kernel
+    from modular.response import half_chain_coefficient
+    ker = compute_kernel(16, '0.6', 120, 32, geometry='interval', layout='end')
+    d = np.diag(ker['kpp'])[-3:]/(2*np.pi*np.array([2.5, 1.5, 0.5]))
+    assert np.max(np.abs(d - half_chain_coefficient(0.6))) < 5e-5
+    assert abs(half_chain_coefficient(0.6) - (1 - 0.36/16 + 9*0.6**4/1024)) < 1e-4     # next order
+
+
+def test_odd_sector_of_interval_is_half_line():
+    """Kernel of the first n sites of a Dirichlet chain = odd projection of the kernel of the 2n+1 central sites
+    of the doubled chain (radial reduction of the l = 0 mode, lattice version)."""
+    from modular.lattice import compute_kernel
+    n, M = 8, 24
+    half = compute_kernel(n, '0.5', 80, M, geometry='interval', layout='end')
+    full = compute_kernel(2*n + 1, '0.5', 80, 2*M + 1, geometry='interval')
+    O = np.zeros((2*n + 1, n))                      # odd vectors: site n is the centre
+    for j in range(1, n + 1):
+        O[n + j, j - 1] = 1/np.sqrt(2); O[n - j, j - 1] = -1/np.sqrt(2)
+    for blk in ('kpp', 'kff'):
+        odd = O.T@full[blk]@O
+        assert np.max(np.abs(odd - half[blk]))/np.max(np.abs(half[blk])) < 1e-12
+    E_ = np.zeros((2*n + 1, n + 1)); E_[n, 0] = 1    # even vectors decouple
+    for j in range(1, n + 1):
+        E_[n + j, j] = E_[n - j, j] = 1/np.sqrt(2)
+    assert np.max(np.abs(O.T@full['kpp']@E_)) < 1e-12
+
+
+def test_uniform_momentum_whole_ball():
+    """Whole-ball response to a uniform momentum, small lattice: between the conformal value and 5/4."""
+    from modular.lattice import compute_kernel
+    from modular.response import uniform_momentum, half_chain_coefficient
+    ker = compute_kernel(20, '0.6', 100, 80)
+    u = uniform_momentum(ker)
+    assert 1.15 < u['f'] < 1.25
+    assert abs(u['f'] - 1.22083) < 1e-4

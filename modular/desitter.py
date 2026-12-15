@@ -53,10 +53,21 @@ def _constraints(p, R, L):
         out += [_dot(X0, a + b), _dot(X0, a - b)]
     return np.array(out)
 
+def witness(R, L=1.0):
+    """The wedge that realises the minimum for a point on the positive X1 axis. In units L = 1,
+    a = (-R, -1, R), b = (1 + R^2/2, R, -R^2/2): a.a = 1, b.b = -1, a.b = 0, and the boost charge of a comoving
+    particle at radius r is R - r. It is the patch x1 = -(L - R) x/r, x2 = (L + R) x/r."""
+    R = R/L
+    return np.array([-R, -1.0, R]), np.array([1 + R*R/2, R, -R*R/2])
+
+def weight_of_frame(a, b, r, L=1.0):
+    X, U = _point(r, L), _vel(r, L)
+    return _dot(X, a)*(-_dot(U, b)) + _dot(U, a)*_dot(X, b)
+
 def min_weight_embedding(r, R, L=1.0, starts=60, seed=0):
     """Numerical minimum over the static patches that contain the diamond (no use of the affine formula)."""
     rng = np.random.default_rng(seed); best = np.inf
-    p0s = [np.array([0.0, np.pi/2, 0.0])] + [np.array([rng.normal(0, 0.7), rng.uniform(0, 2*np.pi), rng.uniform(0, 2*np.pi)]) for _ in range(starts)]
+    p0s = [np.array([0.0, np.pi/2, 0.0]), np.array([0.0, np.pi/2, np.pi])] + [np.array([rng.normal(0, 0.7), rng.uniform(0, 2*np.pi), rng.uniform(0, 2*np.pi)]) for _ in range(starts)]
     for p0 in p0s:
         if np.any(_constraints(p0, R, L) < -1e-9): continue
         best = min(best, weight_embedding(p0, r, L))

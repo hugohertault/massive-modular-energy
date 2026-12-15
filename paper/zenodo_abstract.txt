@@ -1,0 +1,16 @@
+Title
+Modular energy of massive scalar fields in large Minkowski and de Sitter diamonds
+
+Description
+How does a massive field respond to the modular Hamiltonian of a ball much larger than its Compton wavelength? The paper separates what can be proved, what is computed and what is assumed.
+
+For an excitation of the Minkowski vacuum by a unitary of the algebra of the ball, monotonicity of relative entropy and the Bisognano–Wichmann property bound the shift of the modular energy by the total energy E and its first spatial moment M: 0 ≤ Δ⟨K⟩ ≤ 2π(RE − |M|). For an excitation localised at radius r this is 2π(R − r)E, the weight of the tangent Rindler wedge. The bound does not extend to a pointwise weight for an extended coherent excitation; it does for an incoherent mixture of localised ones. In de Sitter space of radius L, the Killing charge of a comoving point mass is an affine function of its position on a flat slice, and its minimum over the static patches that contain a diamond of radius R < L is m(R − r), with no correction in R/L.
+
+For a free, minimally coupled scalar on a radial lattice in 3+1 dimensions, the phase-averaged response of spherical probes is computed in multiprecision arithmetic. In flat spacetime its ratio to 2π(R − r)E is constant across the ball and equals, to 10⁻⁴, the coefficient 1 − (ma)²/16 + … of a massive harmonic half-chain of spacing a, a lattice effect whose continuum limit is one. For a Hubble-sized ball in the Bunch–Davies state the phase average lies between 0.980 and 0.992 at the lattice spacings used, and the response at fixed phase oscillates around it by up to 6 %, an effect of relative order 1/mL. The response of the whole ball to a uniform momentum density, measured without assuming locality, is 1.249 times the conformal value in flat spacetime and 1.248 in de Sitter space, at mR = 24 after extrapolation in the lattice spacing; the triangular weight 2π(R − r) gives 5/4.
+
+If the triangular weight applies additively to a uniform density of cold matter, its modular energy is (D+1)/D times the conformal value. A coherent displacement leaves the entropy unchanged, so the corresponding first law is defined on a statistical family of localised excitations. Extending the result to general states of cold matter, and to a spacetime that contains the matter, requires separate arguments.
+
+The lattice code, the stored kernels, the scripts that generate the tables and figures, and the tests are publicly available at https://github.com/hugohertault/massive-modular-energy.
+
+Keywords
+modular Hamiltonian, relative entropy, local temperatures, massive fields, de Sitter space, entanglement first law
