@@ -136,3 +136,17 @@ def test_uniform_momentum_whole_ball():
     u = uniform_momentum(ker)
     assert 1.15 < u['f'] < 1.25
     assert abs(u['f'] - 1.22083) < 1e-4
+
+
+def test_packets_three_dimensions():
+    """Gaussian packet localised in 3D from the stored kernels l = 0..32 (flat, n = 40, ma = 0.6)."""
+    import json, os, subprocess, sys
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    subprocess.run([sys.executable, os.path.join(root, 'analyses', 'packets.py'), '40', '0.6', '0'], check=True,
+                   capture_output=True)
+    d = json.load(open(os.path.join(root, 'results', 'packets_n40_m0.6_x0.json')))
+    assert d['lmax'] == 32
+    p = next(q for q in d['packets'] if q['r0'] == 20.0 and q['s'] == 4.0)
+    assert abs(p['norm_captured'] - 1) < 1e-6 and abs(p['ratio_triangular'] - 0.95100) < 2e-5
+    c = next(q for q in d['cold_limit'] if q['r0'] == 20.0)
+    assert abs(c['quadratic'] - d['half_chain']) < 1.5e-3

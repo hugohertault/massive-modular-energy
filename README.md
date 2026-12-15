@@ -37,8 +37,14 @@ the modular Hamiltonian of a ball much larger than its Compton wavelength? The p
   half-chain with the same lattice mass. The deficit below one is a lattice effect whose continuum limit is one.
 - *Spherical probes, de Sitter space, ball of Hubble radius.* The phase average lies between 0.980 and 0.992 at
   ma = 0.4 and 0.6. At fixed phase the response oscillates (0.934 to 1.050 at mL = 24): the mixed block of the kernel
-  is not zero. Its coefficient agrees with 3/(2ωL), the cross term of the oscillator in the rescaled field a^{3/2}φ,
-  so the oscillation is an effect of relative order 1/mL.
+  is not zero. Its coefficient C agrees with 3B/(2ωL), where B is the momentum coefficient and 3/(2L) comes from the
+  rescaled field a^{3/2}φ, to 10⁻³ for mL = 24 to 48 (1 % at mL = 12), so the oscillation is an effect of relative
+  order 1/mL. The relation holds for quadratic forms on smooth probes, not element by element.
+- *Packets localised in three dimensions* (Gaussian, sectors ℓ = 0 to 32 summed, n = 40, mR = 24.3). The phase
+  average divided by the triangular-weight integral 2π∫(R − r)T₀₀ is 0.929 to 0.967 in flat spacetime and 0.905 to
+  0.964 for the Hubble-sized ball, for widths 1.8 ≤ ms ≤ 3.9. The deficit decreases with the momentum spread
+  ⟨p²⟩ = 3/2s²; extrapolated to cold packets (quadratic in 1/(ms)²) the ratio is 0.9773 to 0.9781 (flat) and 0.9786
+  to 0.9808 (de Sitter), against the half-chain coefficient 0.9786. The cold limit is reached by extrapolation only.
 - *Whole ball, uniform momentum density* (no locality assumed, all off-diagonal elements of the kernel included).
   At mR = 24 on five lattices (30 to 80 sites) the response divided by the conformal value extrapolates to 1.249 in
   flat spacetime and 1.248 in de Sitter space. The triangular weight 2π(R − r) gives 5/4.
@@ -66,7 +72,9 @@ the modular Hamiltonian of a ball much larger than its Compton wavelength? The p
 | probe of fixed shape (mR = 24, r/R = 0.46, s/R = 1/8), intercept in (ma)² | flat 0.9993 (five lattices), 0.9998 (three finest); de Sitter 0.9999, 0.9998 |
 | phase average, de Sitter, R = L, mL = 24.2 and 36.3, s = 5 | 0.980 to 0.992 |
 | phase-resolved, de Sitter, site 28: min / average / max | 0.934 / 0.992 / 1.050 (mL = 24.2), 0.944 / 0.984 / 1.023 (mL = 36.3) |
-| mixed coefficient C, measured / 3/(2ωL) | 0.0579 / 0.0585 and 0.0395 / 0.0402 |
+| mixed coefficient C, measured / 3B/(2ωL), s = 5, mL = 12 / 24.2 / 36.3 / 48 | 0.1004 / 0.1015, 0.0579 / 0.0580, 0.0394 / 0.0395, 0.0298 / 0.0298 |
+| 3D packets, ratio to the triangular integral, r₀ = 20, ms = 1.8 / 2.4 / 3.0 / 3.6 | flat 0.934 / 0.951 / 0.960 / 0.965; de Sitter 0.919 / 0.942 / 0.954 / 0.962 |
+| same, extrapolated to cold packets, r₀ = 16 / 20 / 24 | flat 0.9781 / 0.9779 / 0.9773; de Sitter 0.9808 / 0.9804 / 0.9786; c(ma) = 0.9786 |
 | uniform momentum, mR = 24, flat: n = 30, 40, 50, 60, 80 | 1.20474, 1.22333, 1.23248, 1.23760, 1.24283 |
 | same, de Sitter, R = L | 1.21074, 1.22674, 1.23438, 1.23859, 1.24283 |
 | extrapolations (linear, three finest, quadratic in (ma)²) | flat 1.24887, 1.24953, 1.24972; de Sitter 1.24810, 1.24831, 1.24838 |
@@ -87,6 +95,7 @@ modular/            Python package
 analyses/
   run_lattice.py    probe profiles of one lattice              -> results/*.json
   run_kernel.py     one modular kernel                         -> results/kernels/*.npz
+  packets.py        packets localised in 3D from the kernels l = 0..lmax -> results/packets_*.json
   derive.py         every number and table of the paper        -> results/derived.json, paper/tables/*.tex
   desitter_bound.py check of the de Sitter minimum             -> results/desitter_bound.json
 results/            outputs of all the runs quoted in the paper
@@ -99,7 +108,7 @@ tests/              regression tests (pytest)
 
 ```bash
 pip install -e .                       # numpy, scipy, mpmath, matplotlib (sympy for one test; gmpy2 speeds mpmath up)
-pytest -q tests/                       # 12 tests, about two minutes
+pytest -q tests/                       # 13 tests, about two minutes
 python analyses/desitter_bound.py
 # geometry  n  mass  R/L  digits  total sites  probe widths  [l]
 python analyses/run_lattice.py ball 40 0.6 0   260 160 3,5          # flat, mR = 24.3
@@ -109,6 +118,8 @@ python analyses/run_lattice.py interval 60 0.4 0 220 240 3          # 1+1 dimens
 python analyses/run_kernel.py ball 80 mR=24 0   580 320             # about 20 min with gmpy2
 python analyses/run_kernel.py ball 80 mR=24 1.0 580 320             # about 30 min
 python analyses/run_kernel.py interval 60 mR=24 0 520 240 0 end     # homogeneous chain with a Dirichlet end
+for l in $(seq 0 32); do python analyses/run_kernel.py ball 40 0.6 0 500 160 $l; done   # 2 to 4 min each
+python analyses/packets.py 40 0.6 0                                 # 3D packets from the kernels l = 0..32
 python analyses/derive.py                                           # tables and numbers of the paper
 python make_figures.py
 ```
@@ -122,9 +133,11 @@ admissible centre and those series are empty.
 ## Limits
 
 - The bounds are rigorous. The lattice results are for a free scalar, spherical shells (ℓ = 0; ℓ = 2 and 6 in the
-  survey), mR ≤ 36 for the probes and mR ≤ 48 for the uniform momentum.
+  survey) at mR ≤ 36, Gaussian packets localised in three dimensions at mR = 24, and mR ≤ 48 for the uniform momentum.
+- For packets localised in three dimensions the triangular weight is reached only by extrapolation to cold packets;
+  at the widths that fit in the ball the response is 3 to 7 % below it in flat spacetime.
 - The whole-ball test uses a pure momentum profile; the limit mR → ∞ is not taken.
-- Packets localised in three dimensions, interacting fields and thermal states have not been computed.
+- Interacting fields and thermal states have not been computed.
 - Nothing here fixes the entropy of a horizon or a gravitational equation, and there is no computation in a spacetime
   that contains the matter itself.
 

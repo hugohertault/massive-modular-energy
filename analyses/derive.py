@@ -171,6 +171,42 @@ for p in out['phase']:
         k = load_kernel(os.path.join(KER, p['run'] + '.npz'))
         p['C_predicted'] = float(1.5*k['RoverL']/k['R']/p['omega'])        # 3/(2 omega L)
 
+# ---- mixed block in de Sitter space: symmetric part against (3/2L) k_pipi on smooth probes ---------------------
+out['mixed'] = []
+rows = []
+for name in ('ball_n60_mR12_x1.0_l0', 'ball_n60_m0.4_x1.0_l0', 'ball_n60_m0.6_x1.0_l0', 'ball_n60_mR48_x1.0_l0'):
+    f = os.path.join(KER, name + '.npz')
+    if not os.path.exists(f): continue
+    k = load_kernel(f); gam = 1.5*k['RoverL']/k['R']; rec = {'run': name, 'mL': k['mR']}
+    for s_ in (5.0, 8.0):
+        b = gaussian(k, 36, s_); p = phase_resolved(k, b, r=36.0)
+        rec[f's{s_:.0f}'] = {'C': float(p['C']), 'gammaB_over_omega': float(gam*p['B']/p['omega']),
+                             'ratio': float((b@k['kfp']@b)/(gam*(b@k['kpp']@b))), 'min': float(p['min']), 'mean': float(p['mean']), 'max': float(p['max'])}
+    A_ = (k['kfp'] - k['kfp'].T)/2; S_ = (k['kfp'] + k['kfp'].T)/2
+    jj = k['n'] - 6; rec['antisym_edge_weight'] = float(2*A_[jj, jj - 1]/(2*np.pi)); rec['edge_patch_weight'] = float((k['R'] - (jj + 0.5))**2/(2*k['R']/k['RoverL']))
+    rec['antisym_over_sym_norm'] = float(np.linalg.norm(A_)/np.linalg.norm(S_))
+    out['mixed'].append(rec)
+    a5, a8 = rec['s5'], rec['s8']
+    rows.append(f"${k['mR']:.1f}$ & ${a5['C']:.5f}$ & ${a5['gammaB_over_omega']:.5f}$ & ${a5['ratio']:.4f}$ & ${a8['C']:.5f}$ & ${a8['gammaB_over_omega']:.5f}$ & ${a8['ratio']:.4f}$ & ${a8['min']:.3f}$ to ${a8['max']:.3f}$" + r' \\')
+write('tab_mixed', rows)
+
+# ---- packets localised in three dimensions (analyses/packets.py) -------------------------------------------------
+out['packets'] = {}
+for x in ('0', '1.0'):
+    fn = os.path.join(RES, f'packets_n40_m0.6_x{x}.json')
+    if os.path.exists(fn): out['packets']['x' + x] = json.load(open(fn))
+if out['packets']:
+    pk = {x: {(q['r0'], q['s']): q for q in v['packets']} for x, v in out['packets'].items()}
+    cell = lambda x, r0, s_: (f"${pk[x][(r0, s_)]['ratio_triangular']:.4f}$" if x in pk and (r0, s_) in pk[x] else '--')
+    rows = []
+    for s_ in (3.0, 4.0, 5.0, 6.0):
+        q = pk['x0'][(20.0, s_)]
+        rows.append(f"${q['ms']:.1f}$ & ${q['p_rms_over_m']**2:.3f}$ & " + ' & '.join(cell(x, r0, s_) for x in ('x0', 'x1.0') for r0 in (16.0, 20.0, 24.0)) + r' \\')
+    cold = lambda x, r0: next((f"${c['quadratic']:.4f}$" for c in out['packets'].get(x, {}).get('cold_limit', []) if c['r0'] == r0), '--')
+    rows.append(r'\midrule')
+    rows.append(r'$\infty$ & $0$ & ' + ' & '.join(cold(x, r0) for x in ('x0', 'x1.0') for r0 in (16.0, 20.0, 24.0)) + r' \\')
+    write('tab_packets', rows)
+
 # ---- same probe in units of R on five lattices (m R = 24, r/R = 0.46, s/R = 1/8) ----------------------------
 out['fixed_shape'] = {}
 for x in ('0', '1.0'):
@@ -220,7 +256,7 @@ def _add(kind, geom, x, n, dps, gap):
     g_ = groups.setdefault((kind, geom, 'flat' if x == 0 else 'de Sitter', int(n)), {'dps': [], 'gap': []})
     g_['dps'].append(int(dps)); g_['gap'].append(float(gap))
 for fn in glob.glob(os.path.join(RES, '*.json')):
-    if os.path.basename(fn) in ('derived.json', 'desitter_bound.json'): continue
+    if os.path.basename(fn) in ('derived.json', 'desitter_bound.json') or os.path.basename(fn).startswith('packets_'): continue
     dd = json.load(open(fn)); _add('probes', dd['geometry'], dd['RoverL'], dd['n'], dd['dps'], dd['log10_min_gap'])
 for fn in glob.glob(os.path.join(KER, '*.npz')):
     k = load_kernel(fn)
@@ -291,6 +327,13 @@ fd = [r['f_over_c'] for r in out['uniform'].get('mR24_x1.0', {}).get('runs', [])
 mac['focdSMax'] = f'{max(fd):.4f}'; mac['focdSMin'] = f'{min(fd):.4f}'
 mac['chainF'] = g(('half_line_chain', -1, 'f_chain'), '{:.5f}'); mac['ballF'] = g(('half_line_chain', -1, 'f_radial'), '{:.5f}')
 mac['chainN'] = g(('half_line_chain', -1, 'n'), '{}')
+for tag, x in (('Flat', 'x0'), ('dS', 'x1.0')):
+    q = out['packets'].get(x, {})
+    cl = [c['quadratic'] for c in q.get('cold_limit', [])]; rt = [c['ratio_triangular'] for c in q.get('packets', [])]
+    mac[f'pkCold{tag}Lo'] = f'{min(cl):.4f}' if cl else '??'; mac[f'pkCold{tag}Hi'] = f'{max(cl):.4f}' if cl else '??'
+    mac[f'pk{tag}Lo'] = f'{min(rt):.3f}' if rt else '??'; mac[f'pk{tag}Hi'] = f'{max(rt):.3f}' if rt else '??'
+    mac[f'pkAmp{tag}'] = f"{max(c['phase_amplitude'] for c in q['packets']):.3f}" if rt else '??'
+mac['pkC'] = g(('packets', 'x0', 'half_chain'), '{:.4f}'); mac['pkLmax'] = g(('packets', 'x0', 'lmax'), '{}')
 open(os.path.join(TAB, 'numbers.tex'), 'w').write(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in mac.items()))
 json.dump(out, open(os.path.join(RES, 'derived.json'), 'w'), indent=1)
-print(json.dumps({k: v for k, v in out.items() if k not in ('uniform', 'phase', 'plateau', 'fixed_shape', 'wide_probes', 'runs', 'smooth_profile')}, indent=1))
+print(json.dumps({k: v for k, v in out.items() if k not in ('mixed', 'uniform', 'phase', 'plateau', 'fixed_shape', 'wide_probes', 'runs', 'smooth_profile')}, indent=1))

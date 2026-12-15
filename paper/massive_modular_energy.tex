@@ -52,7 +52,9 @@ flat spacetime its ratio to $2\pi(R-r)E$ is constant across the ball and equals,
 $1-(ma)^2/16+\dots$ of a massive harmonic half-chain of spacing $a$, a lattice effect whose continuum limit is one. For
 a Hubble-sized ball in the Bunch--Davies state the phase average lies between $0.980$ and $0.992$ at the lattice
 spacings used, and the response at fixed phase oscillates around it by up to $6\%$, an effect of relative order
-$1/mL$. (iv)~The response of the whole ball
+$1/mL$. Gaussian packets localised in three dimensions, summed over angular momenta, respond in flat spacetime with $0.93$
+to $0.97$ times the triangular-weight integral at the widths accessible ($0.90$ to $0.96$ for the Hubble-sized ball), the deficit decreasing with their momentum spread; the
+extrapolation to cold packets agrees with the half-chain coefficient within $2\times10^{-3}$. (iv)~The response of the whole ball
 to a uniform momentum density, measured without assuming locality, is $\fFlatLin$ times the conformal value in flat
 spacetime and $\fdSLin$ in de Sitter space, at $mR=24$ after extrapolation in the lattice spacing; the triangular
 weight $2\pi(R-r)$ gives $5/4$. If that weight applies additively to a uniform density of cold matter, the modular
@@ -124,8 +126,8 @@ Killing charge of a comoving mass in an arbitrary static patch and its exact min
 diamond (Propositions~\ref{prop:affine} and~\ref{prop:min}). The modular Hamiltonian of de Sitter diamonds is known
 for conformal fields~\cite{Froeb2023}.
 \item \emph{Computed, for a free scalar on a lattice} (Sections~\ref{sec:lattice} and~\ref{sec:uniform}). The
-phase-averaged response of spherical probes, its dependence on the phase in de Sitter space, and the response of the
-whole ball to a uniform momentum density. To our knowledge the regime $mR\gg1$ of the ball in $3+1$ dimensions has
+phase-averaged response of spherical probes and of packets localised in three dimensions, its dependence on the
+phase in de Sitter space, and the response of the whole ball to a uniform momentum density. To our knowledge the regime $mR\gg1$ of the ball in $3+1$ dimensions has
 not been computed before; the computations of~\cite{BCM2023} in $3+1$ dimensions were at moderate mass.
 \item \emph{Conditional} (Sections~\ref{sec:uniform} and~\ref{sec:gravity}). If the triangular weight $2\pi(R-r)$
 applies additively to a uniform density of cold matter, its modular energy is $(D+1)/D$ times the conformal value.
@@ -369,7 +371,7 @@ times smaller than the value assigned by the patch.
 \end{remark}
 
 %=====================================================================
-\section{Lattice computation: spherical probes}\label{sec:lattice}
+\section{Lattice computation: localised probes}\label{sec:lattice}
 %=====================================================================
 
 \subsection{Method}
@@ -601,30 +603,113 @@ $5/4$.}
 
 \noindent
 Values above one do not contradict Proposition~\ref{prop:min}, which concerns a point mass at rest. The probe is a
-spherical shell in a coherent state: at a generic phase it carries a radial energy flux, which contributes to the
-Killing charge of a tilted static patch, and $E$ is the energy on the slice and not that charge. At $j=28$ the rms
+spherical shell in a coherent state, whose energy centroid is the centre of the ball, so the one-patch bound for it
+is $2\pi RE$ plus the contribution of its momentum density, and $E$ is the energy on the slice and not a Killing
+charge. At $j=28$ the rms
 momentum of the profile is still $0.35\,m$ for $ma=0.4$ and $0.24\,m$ for $ma=0.6$. For the family~\eqref{eq:family} the measurement excludes a phase-independent response at the level of $2\%$, and it
 supports a statement about the average only.
 
 
 The mixed coefficient has a simple origin. The rescaled field $\chi=a^{3/2}\phi$, whose modes oscillate without
 damping when $mL\gg1$, has the momentum $\pi+\gamma\phi$ on the slice $a=1$, with $\gamma=3/2L$. If the modular
-kernel is, to leading order, $F$ times the quadratic form of the oscillator in these variables, which contains
-$\tfrac12(\pi+\gamma\phi)^2$, then $k_{\phi\pi}=\gamma\,k_{\pi\pi}$ and $\mathsf C=\gamma\mathsf B/\omega$. The value
-$3/2\omega L$ is $\phaseCpredA$ and $\phaseCpredB$ for the two masses; the measured $\mathsf C$ are $\phaseCa$ and
-$\phaseCb$. The dependence on the phase is therefore an effect of relative order $1/mL$: it is $6\%$ and $4\%$ here
-because $mL$ is $24$ and $36$, and it decreases as $1/mL$ for a heavier field. For initial data that oscillate in
-$\chi$, $\delta\pi=-b\,[\gamma\cos\theta+(\omega^2-\gamma^2)^{1/2}\sin\theta]$, the cross terms cancel when
-$k_{\phi\pi}=\gamma k_{\pi\pi}$, and the ratio of the phase averages of $\Delta\langle K\rangle$ and $E$ is
+kernel is, for slowly varying profiles, $F$ times the quadratic form of the oscillator in these variables, which
+contains $\tfrac12(\pi+\gamma\phi)^2$, then $b^{\rm T}k_{\phi\pi}b=\gamma\,b^{\rm T}k_{\pi\pi}b$ and
+\begin{equation}
+\mathsf C=\frac{3\,\mathsf B}{2\,\omega L}.
+\label{eq:mixed}
+\end{equation}
+Table~\ref{tab:mixed} tests~\eqref{eq:mixed} at four masses. For $mL\ge24$ it holds to $1.3\times10^{-3}$ for the
+probe of width $5$ and to $5\times10^{-4}$ for the probe of width $8$; the residual decreases as $1/s^2$, as expected
+of a gradient correction. The dependence on the phase is therefore an effect of relative order $1/mL$: the amplitude
+of the oscillation is $11\%$, $6\%$, $4\%$ and $3\%$ for $mL=12$, $24$, $36$ and $48$. For initial data that oscillate
+in $\chi$, $\delta\pi=-b\,[\gamma\cos\theta+(\omega^2-\gamma^2)^{1/2}\sin\theta]$, the cross terms cancel
+under~\eqref{eq:mixed}, and the ratio of the phase averages of $\Delta\langle K\rangle$ and $E$ is
 $(\mathsf A+\mathsf B)/2-\gamma\mathsf C/\omega$ (last column of Table~\ref{tab:phase}), a few parts in $10^3$ below
-the average~\eqref{eq:beta}. This one-frequency description does not resolve the packet mode by mode.
+the average~\eqref{eq:beta}. Relation~\eqref{eq:mixed} is a numerical observation about symmetric quadratic forms of
+smooth profiles. It is not an identity between the matrices: $k_{\phi\pi}$ also has an antisymmetric part, which
+does not contribute when the field and the momentum have the same profile; next to the edge its first off-diagonal
+elements correspond to a momentum-density term whose weight agrees within $20\%$ with $2\pi(R-r)^2/2L$, the radial
+component of the boost of the tangent static patch~\eqref{eq:optimal}, and in the interior it is not local.
 
-\begin{tcolorbox}[title=Lattice evidence for spherical probes]
-For a free, minimally coupled scalar in $3+1$ dimensions, $mR=24$ and $36$, and shells with $\ell=0$ and $ms\ge2$:
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{cccccccc}
+\toprule
+ & \multicolumn{3}{c}{$s=5$} & \multicolumn{4}{c}{$s=8$} \\
+$mL$ & $\mathsf C$ & $3\mathsf B/2\omega L$ & ratio & $\mathsf C$ & $3\mathsf B/2\omega L$ & ratio & response at fixed phase \\
+\midrule
+\tabinput tables/tab_mixed.tex
+\bottomrule
+\end{tabular}
+\caption{Mixed coefficient of~\eqref{eq:phase} against~\eqref{eq:mixed}, for Gaussian probes of width $s$ centred
+at $j=36$ ($r/R=0.595$) in the ball of Hubble radius, $n=60$, $\ell=0$. Last column: range of
+$\Delta\langle K\rangle/2\pi(R-r)E$ over the phase for $s=8$.}
+\label{tab:mixed}
+\end{table}
+
+\subsection{Packets localised in three dimensions}\label{sec:packets}
+
+A spherical shell is localised in radius only. A packet localised in all three directions superposes many angular
+momenta, and the centrifugal term makes the sectors $\ell>0$ differ from a half-line chain, so the result for
+shells does not settle the question for packets. We computed the kernels of the sectors $\ell=0$ to $\pkLmax$ for
+$n=40$ and $ma=0.6$ ($mR=24.3$), in flat spacetime and for the ball of Hubble radius, and summed them for a Gaussian
+packet $\exp(-|\bx-\bx_0|^2/2s^2)$ centred at distance $r_0$ from the centre. The packet is axially symmetric, with
+radial functions $f_\ell(r)=\sqrt{4\pi(2\ell+1)}\,e^{-(r^2+r_0^2)/2s^2}\,i_\ell(rr_0/s^2)$, where $i_\ell$ is the
+modified spherical Bessel function; the radial variable of the sector $\ell$ is $r f_\ell(r)$, and the modular energy
+and the energy are sums over $\ell$. For all the packets used the sectors kept carry the norm of the continuum
+Gaussian to $10^{-5}$ and the last sector carries less than $2\times10^{-7}$ of it. Since the packet has a width,
+we compare $\Delta\langle K\rangle$ with the integral of the triangular weight against its energy density,
+$2\pi\!\int(R-r)\,T_{00}$, evaluated on the same lattice.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{cccccccc}
+\toprule
+ & & \multicolumn{3}{c}{flat} & \multicolumn{3}{c}{de Sitter, $R=L$} \\
+$ms$ & $\langle p^2\rangle/m^2$ & $r_0=16$ & $20$ & $24$ & $r_0=16$ & $20$ & $24$ \\
+\midrule
+\tabinput tables/tab_packets.tex
+\bottomrule
+\end{tabular}
+\caption{Phase-averaged $\Delta\langle K\rangle$ of a Gaussian packet localised in three dimensions, divided by the
+integral of the triangular weight $2\pi(R-r)$ against its energy density; $n=40$, $ma=0.6$, sectors $\ell\le\pkLmax$.
+A packet of width $s$ is used only if it lies within the ball to three widths. Last line: extrapolation to cold
+packets, quadratic in $1/(ms)^2$, from the widths $s=3$ to $5$ ($r_0=16$, $24$) or $3$ to $6.5$ ($r_0=20$) in steps
+of one half. The half-chain coefficient at this spacing is $c(ma)=\pkC$.}
+\label{tab:packets}
+\end{table}
+
+Table~\ref{tab:packets} gives the result. In flat spacetime the ratio lies between $\pkFlatLo$ and $\pkFlatHi$,
+below the half-chain coefficient $\pkC$ reached by the shells, and it depends on the phase by at most
+$3\times10^{-3}$. The deficit decreases with the width of the packet, that is with its momentum spread
+$\langle p^2\rangle=3/2s^2$, of which two thirds are transverse: a shell with the same radial spread shows no deficit
+at the level of $10^{-4}$ (Table~\ref{tab:plateau}). Expressed as a fraction of the difference between the triangular
+and the conformal integrals, the deficit is $0.36$ to $0.46$ times $\langle p^2\rangle/m^2$. Extrapolated to cold
+packets the ratio is $\pkColdFlatLo$ to $\pkColdFlatHi$ for the three centres, within $1.3\times10^{-3}$ of
+$c(ma)$; a linear extrapolation gives $0.974$ to $0.975$, and the difference between the two measures the uncertainty
+of the limit. The ratio to the conformal integral is $1.18$ to $1.37$ for the same packets. We read this as follows:
+the triangular weight is the response of an excitation at rest, a packet of finite width is not at rest, and its
+response moves towards the conformal one as its momentum grows, in the direction expected from the universality of
+local temperatures at high energy~\cite{Arias2017}. On this lattice the widths accessible within the ball do not
+exceed $ms=3.9$, so the cold limit is reached by extrapolation only.
+
+For the ball of Hubble radius the phase average behaves in the same way: the ratio lies between $\pkdSLo$ and
+$\pkdSHi$ and extrapolates to $\pkColddSLo$ to $\pkColddSHi$, within $2.3\times10^{-3}$ of $c(ma)$. The dependence
+on the phase is that of the shells: the response at fixed phase oscillates around the average with a relative
+amplitude of $0.046$ to $0.057$ at $mL=24.3$, and the mixed quadratic form of the packet is $0.89$ to $0.97$ times
+the value $\tfrac{3}{2L}$ times its momentum form that Eq.~\eqref{eq:mixed} would give, approaching it as the packet
+widens.
+
+\begin{tcolorbox}[title=Lattice evidence for localised probes]
+For a free, minimally coupled scalar in $3+1$ dimensions. Shells with $\ell=0$ and $ms\ge2$, at $mR=24$ and $36$:
 in flat spacetime $\Delta\langle K\rangle/2\pi(R-r)E$ is independent of the phase and equals the half-chain
 coefficient~\eqref{eq:halfchain} of the lattice to $10^{-4}$ away from the centre. For a ball of Hubble radius in
 de Sitter space its phase average lies between $0.980$ and $0.992$ at $ma=0.4$ and $0.6$, and its value at fixed phase
-ranges from $\phaseMinA$ to $\phaseMaxA$. These are numerical statements about the probes described.
+ranges from $\phaseMinA$ to $\phaseMaxA$. Packets localised in three dimensions, at $mR=24$ and $1.8\le ms\le3.9$:
+the phase average is $\pkFlatLo$ to $\pkFlatHi$ times the triangular-weight integral (flat; $\pkdSLo$ to $\pkdSHi$
+in de Sitter space), below the value for shells by an amount that decreases with the momentum spread, and its
+extrapolation to cold packets agrees with the half-chain coefficient within $1.3\times10^{-3}$ (flat) and
+$2.3\times10^{-3}$ (de Sitter). These are numerical statements about the probes described.
 \end{tcolorbox}
 
 \noindent
@@ -731,9 +816,9 @@ of~\cite{He2026} rescaled to $(-R,R)$ is $2\pi(R-|x|)$.
 \end{enumerate}
 \begin{proposition}[conditional on Theorem~2 of~\cite{He2026}]\label{prop:radial}
 Assume that the momentum part $N_{m,R}$ of the modular Hamiltonian of the interval $(-R,R)$, for the vacuum of the
-free scalar of mass $m$ in $1+1$ dimensions, converges strongly to the multiplication by $2\pi(R-|x|)$ as
-$mR\to\infty$, with a uniform bound in norm. Then, for the free scalar in $3+1$ dimensions, fixed $R$, $u=0$ and a
-fixed spherical momentum profile with $p\in L^2(0,R)$,
+free scalar of mass $m$ in $1+1$ dimensions, is a bounded operator on $L^2(-R,R)$ with $N_{m,R}\le2\pi R$, and that it
+converges strongly to the multiplication by $2\pi(R-|x|)$ as $mR\to\infty$. Then, for the free scalar in $3+1$
+dimensions, fixed $R$, $u=0$ and a fixed spherical momentum profile with $p\in L^2(0,R)$,
 \begin{equation}
 \Delta\langle K_{\rm ball}\rangle=\tfrac12\langle p,N_{m,R}\,p\rangle\ \longrightarrow\ \pi\int_0^R(R-r)\,p(r)^2\,\dd r
 \qquad(mR\to\infty).
@@ -742,9 +827,15 @@ fixed spherical momentum profile with $p\in L^2(0,R)$,
 \end{proposition}
 \noindent
 For a uniform $\Pi$, $p\propto r$; the integrals of $r^2$ with the two weights are $R^4/12$ and $R^4/15$, and
-\eqref{eq:radial} gives $f=5/4$. We have not verified the spectral proof of~\cite{He2026} independently, which is why
-the statement is conditional; the argument should be run first for smooth profiles supported in the interior and
-extended by density. The lattice supports the reduction itself: for a homogeneous chain with a Dirichlet end, which
+\eqref{eq:radial} gives $f=5/4$. The assumption is the statement of Theorem~2 of~\cite{He2026}, rescaled from the
+unit interval. Its proof has three parts. The upper bounds $N_{m,R}\le2\pi(R\mp x)$ come from the two end-point
+wedges and are Proposition~\ref{prop:bound} in one dimension; the passage from convergence of the quadratic form to
+strong convergence, and from profiles supported in one half to all of $L^2$, is elementary, and we have checked it.
+The matching lower bound, $\liminf\langle p,N_{m,R}\,p\rangle\ge2\pi\int(R-|x|)p^2$ for a profile supported in one
+half, rests on estimates of the interval modes of~\cite{AriasFondevila2026}, which we have not verified; the
+preprint is not peer reviewed. This is why Proposition~\ref{prop:radial} is stated conditionally. Since the
+theorem holds on all of $L^2$ with a uniform bound, the profile $p\propto r$, which does not vanish at the edge, is
+covered. The lattice supports the reduction itself: for a homogeneous chain with a Dirichlet end, which
 is the odd sector of the interval exactly, the kernel of the first $n$ sites coincides with the odd projection of the
 kernel of the $2n+1$ central sites of the doubled chain to rounding error (test suite), and the ratio~\eqref{eq:fn}
 on that chain at $mR=24$ is $\chainF$ for $n=\chainN$, against $\ballF$ on the radial lattice~\eqref{eq:Hl}, which differs
@@ -795,8 +886,10 @@ gives
 \label{eq:firstlaw}
 \end{equation}
 instead of $f=1$ for the conformal weight. The lattice supports the premise for spherical shells of a free scalar in
-flat spacetime, on phase average; saturation by packets localised in three dimensions, which superpose many $\ell$,
-has not been computed. Under the same premise the excess over the conformal value is proportional to the nonrelativistic
+flat spacetime, on phase average. For packets localised in three dimensions it supports it in the limit of cold
+packets only, by extrapolation: at the widths computed ($ms\le3.9$) the response in flat spacetime is $3$ to $7\%$ below the
+triangular value (Section~\ref{sec:packets}), so the premise is one about matter whose momentum spread is small
+compared with its mass. Under the same premise the excess over the conformal value is proportional to the nonrelativistic
 part of the energy density. With signature $(-,+,+,+)$, dust and classical radiation give
 $T\equiv T^\mu{}_\mu=-\rho_{\rm m}$, and in $D=4$
 \begin{equation}
@@ -825,8 +918,8 @@ propagate the coefficient to such relations here.
 \paragraph{Three levels.} The bounds (Propositions~\ref{prop:bound} to~\ref{prop:min}) hold for any quantum field
 theory with the Bisognano--Wichmann property, respectively the thermal property of static patches, and for
 excitations created by unitaries of the local algebra. The lattice results hold for a free, minimally coupled scalar,
-spherical shells with $\ell=0$ (and $\ell=2$, $6$ in the survey), $mR\le36$ for the probes and $mR\le48$ for the
-uniform momentum. The factor $(D+1)/D$ for a uniform density of cold matter is conditional on
+spherical shells with $\ell=0$ (and $\ell=2$, $6$ in the survey), Gaussian packets localised in three dimensions at
+$mR=24$, $mR\le36$ for the shells and $mR\le48$ for the uniform momentum. The factor $(D+1)/D$ for a uniform density of cold matter is conditional on
 Hypothesis~\ref{hyp:tri}; the uniform-momentum computation supports it for one coherent profile, and
 Proposition~\ref{prop:radial} would prove it for the momentum part of the spherical mode in flat spacetime, given the
 theorem of~\cite{He2026}. A proof for the ball might proceed mode by mode in angular momentum from the exact modes
@@ -858,7 +951,8 @@ $2\pi(RE-|\bM|)$ in Minkowski space, and for a comoving mass in de Sitter space 
 static patches is $m(R-r)$ up to the Hubble radius. For a free massive scalar on the lattice, spherical probes respond
 on phase average with the tangent-wedge weight $2\pi(R-r)$, up to an identified lattice factor in flat spacetime and
 within two per cent for a Hubble-sized ball in de Sitter space, with a dependence on the phase of relative order
-$1/mL$, and the whole ball responds to a uniform momentum with
+$1/mL$; packets localised in three dimensions fall below that weight by an amount that decreases with their momentum
+spread and reach it, within $2\times10^{-3}$, only by extrapolation to cold packets; and the whole ball responds to a uniform momentum with
 $\fFlatLin$ (flat) and $\fdSLin$ (de Sitter) times the conformal value at $mR=24$. If the triangular weight applies
 additively to cold matter, a uniform density weighs $(D+1)/D$ times its conformal value in a first law defined on a
 statistical family of localised excitations. Whether it does for general states, and what replaces it in a spacetime
